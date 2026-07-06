@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* ── Variáveis ── */
+:root {
+  --bg: #eef4f0;
+  --surface: #ffffff;
+  --surface2: #e4ede7;
+  --accent: #2d6a4f;
+  --accent-hover: #1b4332;
+  --accent-light: #52b788;
+  --accent-pale: #d8f3dc;
+  --text: #1a1a1a;
+  --text-muted: #5a6b62;
+  --danger: #c0392b;
+  --danger-hover: #96281b;
+  --border: #c8dace;
+  --radius: 14px;
+  --shadow: 0 8px 32px rgba(45,106,79,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  --transition: 0.18s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(82,183,136,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 80%, rgba(45,106,79,0.09) 0%, transparent 55%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ── Tipografia ── */
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  margin-bottom: 1.75rem;
+  text-align: center;
+  line-height: 1.15;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--accent-light);
+  border-radius: 2px;
+  margin: 0.5rem auto 0;
+}
+
+/* ── Wrapper dos divs principais ── */
+div {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Card central */
+div > h1 ~ *,
+body > div {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem 2rem;
+  animation: fadeUp 0.4s ease both;
+  border: 1px solid rgba(200,218,206,0.6);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  margin-bottom: 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-pale);
+  background: #fafffe;
+}
+
+input::placeholder {
+  color: #9ab3a2;
+  font-size: 0.9rem;
+}
+
+/* ── Select ── */
+select {
+  width: 100%;
+  padding: 0.78rem 2.5rem 0.78rem 1rem;
+  margin-bottom: 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+select:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-pale);
+}
+
+/* ── Botões ── */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  margin-right: 0.5rem;
+  margin-top: 0.4rem;
+  text-decoration: none;
+}
+
+/* Botão primário (padrão) */
+button:not([id*="Cancelar"]):not([id*="botLogout"]) {
+  background: var(--accent);
+  color: #fff;
+}
+
+button:not([id*="Cancelar"]):not([id*="botLogout"]):hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(45,106,79,0.28);
+  transform: translateY(-1px);
+}
+
+/* Botão cancelar */
+button[id*="Cancelar"],
+button[id*="botLogout"] {
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+button[id*="Cancelar"]:hover,
+button[id*="botLogout"]:hover {
+  background: var(--border);
+  transform: translateY(-1px);
+}
+
+button:active { transform: translateY(0) !important; }
+
+/* ── Links dentro de botão (Página inicial) ── */
+button > a,
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+button > a { color: inherit; }
+a:hover { color: var(--accent-light); }
+
+/* ── Botões de link estilizados como button ── */
+button:has(a) {
+  background: var(--surface2);
+  color: var(--text-muted);
+}
+
+button:has(a):hover {
+  background: var(--border);
+  box-shadow: none;
+}
+
+/* ── Classe botoes (div com botões) ── */
+.botoes,
+div[class="botoes"] {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-width: 100%;
+}
+
+/* ── Tabela (agenda.html) ── */
+section { width: 100%; max-width: 760px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(200,218,206,0.6);
+  animation: fadeUp 0.4s ease both;
+}
+
+thead tr { background: var(--accent); }
+
+thead th {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255,255,255,0.92);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--accent-pale); }
+
+tbody td {
+  padding: 0.85rem 1.1rem;
+  font-size: 0.92rem;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+/* Botões dentro da tabela */
+tbody td button {
+  padding: 0.38rem 0.9rem;
+  font-size: 0.8rem;
+  margin: 0 0.2rem 0 0;
+}
+
+/* ── Botões abaixo da tabela ── */
+section > button,
+section > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.72rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 1rem 0.4rem 0 0;
+  text-decoration: none;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+section > button { background: var(--accent); color: #fff; }
+section > button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(45,106,79,0.28);
+  transform: translateY(-1px);
+}
+
+section > a { background: var(--surface2); color: var(--text-muted); font-weight: 500; }
+section > a:hover { background: var(--border); transform: translateY(-1px); }
+
+/* ── Responsivo ── */
+@media (max-width: 500px) {
+  body { padding: 1rem 0.75rem; justify-content: flex-start; padding-top: 2rem; }
+
+  body > div { padding: 1.75rem 1.25rem 1.5rem; border-radius: 10px; }
+
+  h1 { font-size: 1.6rem; }
+
+  button { width: 100%; margin-right: 0; }
+
+  thead th, tbody td { padding: 0.6rem 0.7rem; font-size: 0.82rem; }
+
+  table { border-radius: 8px; }
+
+  section { max-width: 100%; }
+}
